@@ -1,0 +1,13 @@
+name: bina
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install overturemaps
+      - run: overturemaps download --bbox=28.5,39.95,29.9,40.6 -f geoparquet --type=building -o bursa_bina.parquet
+      - run: gh release create bina bursa_bina.parquet --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
